@@ -1,0 +1,7 @@
+pynapple==0.11.3
+nemos==0.2.9
+pynwb
+numpy
+scipy
+matplotlib
+requests

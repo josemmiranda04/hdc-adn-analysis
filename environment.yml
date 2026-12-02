@@ -1,0 +1,16 @@
+name: hdc-adn
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - jupyter
+  - pip:
+      - pynapple==0.11.3
+      - nemos==0.2.9
+      - pynwb
+      - numpy
+      - scipy
+      - matplotlib
+      - requests

@@ -1,0 +1,35 @@
+# Data files (downloaded automatically at runtime)
+data/
+*.nwb
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Environments
+.env
+.venv
+env/
+venv/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# VS Code
+.vscode/
+
+# Results (generated at runtime)
+results/
