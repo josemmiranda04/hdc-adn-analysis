@@ -1,6 +1,6 @@
 # Head-Direction Cell Analysis in the Anterodorsal Thalamus (ADn)
 
-Analysis of head-direction (HD) cell activity in the anterodorsal thalamus of freely moving mice, using [Pynapple](https://github.com/pynapple-org/pynapple) and [NeMoS](https://github.com/flatironinstitute/nemos). The project characterizes HD cell selectivity and representational stability, and investigates whether the HD representation persists during REM sleep.
+Analysis of head-direction (HD) cell activity in the anterodorsal thalamus of freely moving mice, using [Pynapple](https://github.com/pynapple-org/pynapple) and [NeMoS](https://github.com/flatironinstitute/nemos). The project characterizes HD cell selectivity and representational stability, and tests Bayesian decoding across behavioral states.
 
 ---
 
@@ -17,7 +17,7 @@ The anterodorsal thalamus is a core node of the head-direction system — a netw
 
 ## Dataset
 
-**Mouse32-140822** — publicly available via the [Huszár et al. (2022)](https://dandiarchive.org/) dataset on DANDI Archive.
+**Mouse32-140822** — publicly available via the [Peyrache, Lacroix, Petersen & Buzsáki (2015), Nature Neuroscience](https://dandiarchive.org/) dataset on DANDI Archive.
 
 - Species: *Mus musculus*
 - Recording region: Anterodorsal thalamus (ADn)
@@ -36,7 +36,7 @@ The data file is **not included** in this repository due to size (~35 MB). It is
 | Tuning curves | Spike-rate vs. head angle (61 bins) | `nap.compute_tuning_curves` |
 | Selectivity | Mutual information (bits/spike) | `pynapple` |
 | Representational stability | Circular-circular correlation (Jammalamadaka-Sarma, 1988), permutation test | custom |
-| Encoding model | Poisson GLM with raised cosine basis | `nemos` |
+| Encoding model | Poisson GLM, cos(HD)/sin(HD) features (NeMoS) | `nemos` |
 | Decoding | Bayesian decoding across behavioral states | `nap.decode_bayes` |
 | Statistical controls | Circular time-shift shuffles for GLM and decoding | custom |
 
@@ -45,29 +45,22 @@ The data file is **not included** in this repository due to size (~35 MB). It is
 ## Results
 
 ### 1. Tuning Curves
-ADn neurons show clear directional selectivity, with unimodal tuning curves and high mutual information values (bits/spike).
+Of the 31 ADn units recorded, the 15 with the highest mutual information with head direction (up to 34.5 bits/s) were selected. Their tuning curves show clear, narrow peaks at a single preferred angle, the classical signature of head-direction cells.
 
 ![Tuning curves](figures/01_tuning_curves_adn.png)
 
 ### 2. Representational Stability
-Preferred directions are stable across the recording session (first vs. second half of wake). Circular-circular correlation is high and significant against a permutation null.
+Preferred directions are stable across the session: the circular-circular correlation between the first and second halves of wake is r = 0.995 (p < 0.0002, 5000 permutations).
 
 ![Stability scatter](figures/02_stability_scatter.png)
 
 ### 3. GLM Encoding Model (NeMoS)
-A Poisson GLM with a raised cosine basis accurately predicts spiking activity from head angle alone. Pseudo-R² on held-out data is significantly above shuffle controls.
+A Poisson GLM fitted with NeMoS predicts the spiking of the most informative unit (unit 24) from head direction alone. On held-out data (last 20% of the session), McFadden pseudo-R² = 0.558, compared with -0.012 ± 0.040 under a circular time-shift control (z = 14.4, 50 shifts, p < 0.02).
 
 ![GLM fit](figures/03_glm_fit.png)
 
-### 4. Bayesian Decoding During REM Sleep
-Bayesian decoding confidence during REM sleep is significantly above shuffle and above NREM, suggesting that the HD representation remains active during REM in the absence of head movement input.
-
-![REM decoding](figures/04_rem_decoding.png)
-
-### 5. State Comparison
-Decoding confidence across behavioral states follows the expected hierarchy: Wake > REM > NREM ≈ Shuffle.
-
-![State comparison](figures/05_state_comparison.png)
+### 4. Bayesian decoding across behavioral states
+*Analysis in progress.*
 
 ---
 
@@ -119,7 +112,7 @@ The NWB data file (~35 MB) is downloaded automatically in the first notebook cel
 ## Dependencies
 
 - [pynapple](https://github.com/pynapple-org/pynapple) >= 0.11.3 — time series and spike train analysis
-- [nemos](https://github.com/flatiroininstitute/nemos) >= 0.2.9 — Poisson GLM with basis functions
+- [nemos](https://github.com/flatironinstitute/nemos) >= 0.2.9 — Poisson GLM with basis functions
 - pynwb — NWB file I/O
 - numpy, scipy, matplotlib
 
@@ -127,10 +120,9 @@ The NWB data file (~35 MB) is downloaded automatically in the first notebook cel
 
 ## References
 
-- Huszár, R., et al. (2022). Preconfigured dynamics in the hippocampus are guided by embryonic birthdate and rate of neurogenesis. *Nature Neuroscience*.
-- Jammalamadaka, S. R., & Sarma, Y. R. (1988). A correlation coefficient for angular variables. *Statistical Theory and Data Analysis II*.
-- Viejo, G., et al. — Pynapple: a toolbox for data analysis in systems neuroscience. *eLife* (2023).
-- Borrelli, L., et al. — NeMoS: Neural Modeling Software for systems neuroscience.
+- Peyrache, A., Lacroix, M. M., Petersen, P. C., & Buzsáki, G. (2015). Internally organized mechanisms of the head direction sense. *Nature Neuroscience*.
+- Viejo, G., et al. (2023). Pynapple, a toolbox for data analysis in neuroscience. *eLife*, 12, e85786.
+- NeMoS: cite via its software DOI, [10.5281/zenodo.17553286](https://doi.org/10.5281/zenodo.17553286).
 
 ---
 
